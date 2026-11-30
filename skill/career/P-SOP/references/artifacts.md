@@ -67,7 +67,7 @@ Compute task completion only from unique current tasks within the confirmed scop
 ## Separate artifacts on demand
 
 - Use API-SPEC, ERD, state or sequence diagrams when integration, tooling, or independent editing calls for them. Embed simple diagrams and models in the design. Reuse generated contracts where present.
-- For DATA, optionally use DDL, DML, MIGRATION, and ROLLBACK. Follow the actual tool or ORM layout and link the source files. State SQL dialect, dependencies, environment, recovery, and execution prerequisites. Obtain execution authorization separately. Preserve applied migrations and version subsequent executable changes.
+- For executable database changes or fresh-database initialization, follow [Database SQL](database-sql.md). Reuse the project's authoritative database entry points.
 - Keep deployment configurations, builds, container files, and scripts in their actual engineering directories. Reference versions and uses from operations notes. Exclude binary copies, secrets, and live credentials from P-SOP records.
 - Create a structure index only when current records cannot explain project, parts, modules, and features. Reuse names and IDs and mark unknowns.
 - Read [diagram guidance](visual-communication.md) for visual artifacts. Embed supporting diagrams in the corresponding living document where practical. Keep underlying gates and acceptance evidence available.

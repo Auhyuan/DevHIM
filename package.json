@@ -1,6 +1,6 @@
 {
   "name": "@auhyuan/devhim",
-  "version": "0.1.0-alpha.5",
+  "version": "0.1.0-alpha.6",
   "description": "Install P-SOP and the DevHIM plugin for coding agents.",
   "type": "module",
   "bin": {
