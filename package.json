@@ -1,6 +1,6 @@
 {
   "name": "@auhyuan/devhim",
-  "version": "0.1.0-alpha.6",
+  "version": "1.1.0-alpha.7",
   "description": "Install P-SOP and the DevHIM plugin for coding agents.",
   "type": "module",
   "bin": {
@@ -22,6 +22,8 @@
   },
   "scripts": {
     "build": "tsc -p cli/tsconfig.json",
+    "push": "npm version --allow-same-version --no-git-tag-version",
+    "postpush": "npm publish --access public --tag alpha",
     "prepack": "npm run build",
     "test": "npm run build && node --test cli/test/installer.test.mjs"
   },
