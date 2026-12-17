@@ -82,11 +82,18 @@ cd DevHIM
 我授权你修改该需求范围内的代码并执行适用验证。
 ```
 
+**从想法或 PRD 起项**
+
+```text
+使用 $p-sop 帮我从这份 PRD 起项。我第一次做项目，请先总结首版范围，
+指出影响立项的缺口，带我一步一步确认需求和验收方式。
+```
+
 **已有项目接入与流程维护**
 
 ```text
 使用 $p-sop 将当前已有项目接入开发流程管理。
-本次只读核对当前范围，并建立必要的状态与资料入口，不修改业务代码。
+先只读核对当前范围，再建立必要的状态与资料入口。仅授权整理这些文档，保留业务代码。
 请复用已有需求、设计和任务文档，说明当前进度、验证缺口及下一步。
 ```
 
@@ -165,6 +172,8 @@ devhim update /path/to/project --scope project --mode skill --tools codex,claude
 
 支持 `NEW`、`ADOPT`、`CONTINUE`、`RESUME` 四种进入方式，分别对应新项目、已有项目接入、日常继续和中断恢复。
 
+只有想法、PRD 或脚手架时，按[新项目起项](skill/career/P-SOP/references/project-kickoff.md)推进。首次起项或接入时可选择零基础、入门、熟练或专业，也可跳过。经验只调整说明和引导方式。需求确认并授权整理后，Agent 将散落的初始 PRD 归入 `psop/REQ/`，维护项目状态和协作入口，再引导技术设计。已有明确维护路径的资料原处复用。
+
 起项或新增需求方向未定时，P-SOP 可提议使用独立的 brainstorming。探索结束后回到需求阶段确认。
 
 使用少量持续维护的文档记录当前目标、需求与验收条件、技术方案、任务、检查结果和剩余事项。默认以 `PROJECT-STATE.md` 保存当前快照，以 `psop/REQ`、`psop/DEV`、`psop/DEV/DATA`、`psop/OPS` 按需组织资料；已有项目可复用原来的文件名称、位置与格式。
@@ -212,6 +221,8 @@ DevHIM/
                 ├── artifacts.md
                 ├── bug-management.md
                 ├── dashboard-generation.md
+                ├── database-sql.md
+                ├── project-kickoff.md
                 ├── time-and-gap.md
                 ├── visual-communication.md
                 └── workflow.md

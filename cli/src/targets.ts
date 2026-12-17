@@ -88,7 +88,7 @@ export function encodeJson(value: unknown): Buffer {
 export function pluginManifest(snapshot: Snapshot) {
   return {
     name: "devhim", version: snapshot.version,
-    description: "P-SOP 项目开发规范、需求探索、需求分析与交付、项目价值评估。",
+    description: "从想法、PRD 或已有工程开始，由 P-SOP 引导项目交付与运维，按需探索需求、分析方案和评估项目。",
   };
 }
 
@@ -106,7 +106,7 @@ export function buildTargets(selection: Selection, snapshot: Snapshot, updating:
       return {
         tool, anchor: scope === "project" ? project : host.anchor, bundle,
         files: content[0].files.map(([name, body]) => [join(bundle, name), body]),
-        native: [], result: "Skill 文件已就绪", entry: "打开新会话后使用 " + host.entry,
+        native: [], result: "Skill 文件已就绪", entry: "打开新会话后，" + (host.entry.startsWith("在") ? host.entry : "使用 " + host.entry) + " 起项或接续项目",
       };
     }
     if (!host.plugin) throw new Error(host.label + " 尚未适配 DevHIM 插件。");
@@ -133,7 +133,7 @@ export function buildTargets(selection: Selection, snapshot: Snapshot, updating:
             args: ["plugin", updating ? "update" : "install", "--scope", nativeScope, "devhim@devhim-local"] },
         ],
         result: "插件已安装",
-        entry: "新会话中使用 " + content.map(({ name }) => "/devhim:" + name).join("、"),
+        entry: "新会话中用 /devhim:p-sop 起项或接续。可用命令 " + content.map(({ name }) => "/devhim:" + name).join("、"),
       };
     }
 
@@ -148,8 +148,8 @@ export function buildTargets(selection: Selection, snapshot: Snapshot, updating:
       ],
       result: scope === "project" ? "已登记，待启用" : "插件已安装",
       entry: scope === "project"
-        ? "在 Codex 打开此项目，从项目插件目录启用 DevHIM"
-        : "打开新会话，从 DevHIM 插件中选择 Skill",
+        ? "在 Codex 打开此项目，启用 DevHIM 后选择 p-sop 起项或接续"
+        : "打开新会话，选择 DevHIM 的 p-sop 起项或接续，其他 Skill 可单独使用",
     };
   });
 }
