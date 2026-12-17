@@ -23,6 +23,6 @@ Help the developer decide what to build, what comes first, and what is enough. S
 
 Summarize the agreed goal, first scope, deferrals, success criteria, and open decisions in the user's working language. Include only what the next step needs.
 
-When invoked from P-SOP, return to REQUIREMENTS for confirmation. With existing write authorization, merge useful conclusions into the current REQ or AC entry. Keep new brainstorming documents, conversation logs, and design drafts outside the default output. When used on its own, hand the summary to the user.
+For DevHIM project work, hand the result to the current P-SOP requirements decision once. Preserve the existing scope, guidance preference and approvals. With existing write authorization, merge useful conclusions into the current REQ or AC entry. Keep new brainstorming documents, conversation logs, and design drafts outside the default output. When used on its own, hand the summary to the user.
 
 Brainstorming is scoped to exploration. Prototypes, implementation, verification, Git operations, and external writes require their own authorization.

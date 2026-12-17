@@ -7,6 +7,8 @@ description: Evaluate a software project for learning value, career mobility, re
 
 Use this skill to judge a whole software project as a learning and career asset. The goal is not to praise or dismiss the project, but to make a defensible value judgment from evidence. Keep defect-fix and requirement-development evaluation as separate task-level skills unless the user explicitly asks to connect project-level conclusions to those activities.
 
+In a P-SOP workflow, return the evaluation and open decision to the current stage. Preserve its scope, guidance preference and permissions. A recommendation grants no project changes.
+
 ## First Clarify The Evaluation Target
 
 Before scoring, identify:

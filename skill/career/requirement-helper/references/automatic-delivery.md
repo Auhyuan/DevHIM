@@ -22,7 +22,7 @@ Do not manufacture work merely to fill an implementation template.
 
 ## Verify Proportionately
 
-Choose the strongest permitted evidence available:
+Use existing evidence first. Under P-SOP, obtain verification authorization before independent checks, including substitutes and retries. Choose among permitted methods:
 
 1. focused existing tests or checks;
 2. relevant build or compilation;

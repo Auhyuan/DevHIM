@@ -4,9 +4,15 @@ The stage describes delivery. Record ACTIVE, WAITING_APPROVAL, BLOCKED, PAUSED, 
 
 ```mermaid
 flowchart TD
-    R[REQUIREMENTS Define and confirm] --> D[DESIGN Design and review]
-    D --> P[PLANNING Tasks and scope]
-    P --> C[DEVELOPMENT Implement]
+    R[REQUIREMENTS Clarify and review] -->|Confirmed| B[Establish or update baseline within grant]
+    B -->|Ready| D[DESIGN Design and review]
+    B -->|Setup permission needed| Q[WAITING_APPROVAL Explain proposed changes]
+    Q -->|Granted| B
+    Q -->|Declined or deferred| T[REQUIREMENTS Discuss read-only. Setup pending]
+    T -->|User reopens setup with unchanged scope| Q
+    T -->|Scope or AC changes| R
+    D -->|Reviewed and confirmed| P[PLANNING Tasks and scope]
+    P -->|Scope confirmed and development authorized| C[DEVELOPMENT Implement]
     C --> G{Verification authorized?}
     G -->|No| W[WAITING_APPROVAL Share artifact and proposed check]
     W -->|User approves| G
@@ -25,6 +31,9 @@ flowchart TD
     A -->|Accepted and release authorized| L[RELEASE Release, deploy, and smoke-check]
     L --> O[OPERATIONS Observe and maintain]
     O --> F
+    F -->|Backlog only| J[Keep completed delivery closed]
+    F -->|Next iteration becomes current| R
+    J -->|User starts next iteration| R
     D -->|Requirements gap| R
     V -->|Implementation issue| C
     V -->|Design issue| D
@@ -39,16 +48,27 @@ Task self-checks, code review, related integration, and AC acceptance depend on 
 
 | Stage | Records and results | Exit gate |
 |---|---|---|
-| REQUIREMENTS | Goal, scope, constraints, business rules, AC, and review | User confirmation or a standing grant covers goal and scope. AC are observable and critical ambiguities resolved. |
-| DESIGN | Implementation boundaries, interface or data changes, exception and verification strategies, and review | Map AC to implementation and checks. Keep key decisions in scope and resolve gaps that would block implementation. |
-| PLANNING | Stable task IDs, goals, dependencies, scope, checks, and completion criteria | Tasks are actionable and verifiable. The execution scope is clear and all necessary prerequisites are in place. |
+| REQUIREMENTS | Goal, scope, constraints, business rules, AC, and review | Goal, scope and observable AC confirmed, critical ambiguities resolved. Separate optional proposals. For NEW, [offer setup](project-kickoff.md) and establish the agreed baseline within permission. |
+| DESIGN | Boundaries, interfaces, data, exceptions, verification strategy and review | Map AC to implementation and checks. Agree on key decisions, including layer ownership, framework reuse and dependencies where relevant. Resolve blocking gaps. |
+| PLANNING | Stable task IDs, goals, dependencies, scope, checks, and completion criteria | Tasks are actionable and verifiable. Identify the first ready task and its prerequisites. Start only within confirmed, authorized scope. |
 | DEVELOPMENT | Code or necessary executable files, progress, and self-checks | Apply [business log prefixes](../SKILL.md#business-log-prefixes). Pass applicable build, static, or scenario checks. Record unfinished and unrun work. |
 | VERIFICATION | Code Review, the user-selected next step, and applicable check results | Resolve blocking issues. Evidence covers the current implementation and relevant dependencies. |
 | ACCEPTANCE | AC mapping, actual results, and the agreed acceptance decision | Every in-scope AC meets the agreed acceptance mechanism, including any designated sign-off. Address unmet criteria or reconfirm an adjusted scope. |
 | RELEASE | Release scope, environments, build, execution and recovery plan | Acceptance is valid, release and external actions are authorized, and post-release smoke checks pass. |
 | OPERATIONS | Agreed observation, runtime notes, and issue triage | Meet observation and handoff conditions. Assign unresolved items and base stability claims on evidence. |
 
-Finish after acceptance when release is outside the delivery. Create database artifacts, diagrams, and interface contracts only where needed.
+For NEW, distinguish an unanswered setup request from a refusal. While a decision is needed, use WAITING_APPROVAL for setup only. If declined, continue read-only discussion in REQUIREMENTS. Keep the decision in chat, skip repeated prompts and defer setup writes. Reopen only at the user's request. Apply an explicit grant immediately if the confirmed scope still holds. Revisit only changed requirements or AC before advancing. Reuse a valid existing baseline without forcing a directory migration.
+
+At each transition connect the result to one recommendation and the user's next decision. For novices explain the consequence in product terms. For experienced users focus on trade-offs or blockers. When authorized to continue, proceed unless a stop applies. Recommend a design with trade-offs, then a first task. For manual acceptance, give steps, expected observations and what to report. Finish at acceptance if release is excluded. Otherwise explain target, prerequisites, rollback and separate deployment approval. After release, identify the observation owner and route feedback to defects or requirements.
+
+## Next delivery
+
+DONE closes the agreed delivery. Keep its results intact.
+
+- If the user only parks a future idea, keep the current focus. Record it only as authorized. A question alone is no request to register work.
+- When the user makes the next iteration the focus, including asking to reflect v2 in tasks and state, show REQUIREMENTS with ACTIVE for discussion or WAITING_APPROVAL for a pending decision. Mark unconfirmed scope as proposed. If the intended focus matters and is unclear, ask.
+- Under a task registration grant, map incoming aliases to an existing open task or allocate a [new ID](artifacts.md#task-details) for a new delivery. A pending task grants no implementation or acceptance.
+- Rewrite the opening and relevant sections of the [same snapshot](../assets/project-state-template.md). Keep completed counts and evidence separate from the new denominator. Prior sign-off covers only its version. [Progress time](time-and-gap.md#which-events-advance-the-clock) changes only on an effective event.
 
 <a id="验证执行门禁"></a>
 
@@ -65,7 +85,9 @@ Apply this gate to documents, code, SQL, diagrams, and pages. Treat verification
 
 ## After Code Review
 
-When Code Review passes, assess the reviewed scope against its AC and current-version evidence. Summarize the following in conversation, then **stop and wait for the user's next instruction**. This applies even if earlier grants cover checks or all evidence is already available. On resumption, use the recorded selection and still-valid grants without repeating the handoff for the same review.
+When Code Review passes, report the reviewed scope, version and AC in chat using existing evidence. Then **stop and wait for user direction** even with prior grants or complete evidence.
+
+After review passes, move the task out of REVIEWING to VERIFYING or the equivalent pending acceptance status. Replace stale review instructions with the actual next action. Resume from the existing handoff for that same review. If a choice is pending, state only the missing decision. If the user already chose a path after the review, reuse that choice and still-valid grants without repeating the handoff. While awaiting human results, do not rerun checks or ask for the same approval. Changes to scope, AC or implementation invalidate only affected evidence. A new review of changed work requires its own handoff.
 
 | What the user needs to know | What to report |
 |---|---|
@@ -73,9 +95,9 @@ When Code Review passes, assess the reviewed scope against its AC and current-ve
 | Agent can verify | Propose the smallest check whose outcome the agent can directly observe, with scope, run limit and stop condition. Include integration only where applicable. |
 | Human action or sign-off | Identify the operator or decision-maker, the scenario, expected observation and result to report. If only sign-off remains, present the evidence for that decision. |
 
-One AC may need both agent and human evidence. Show the dependency when one side needs the other's output. Keep unknowns explicit. After the user replies, proceed only with the selected scope under the verification gate. If all evidence is sufficient, the user may choose to proceed to acceptance without another run. If a required check is deferred or declined, keep the affected AC pending unless the user explicitly changes the criterion.
+An AC may need both kinds of evidence. Explain dependencies. Proceed only with the selected, authorized scope. The user may select acceptance on sufficient evidence. Keep deferred checks pending unless the criterion changes explicitly.
 
-Use the existing TASK or AC entry for results. Record the version, covered scenarios, actual outcome and evidence or named person's response. Permission to start is an instruction to act. Only an observed outcome or the designated person's decision can satisfy the corresponding condition. For example, if server checks pass for four regions and the user confirms client behavior in two, record server 4/4, client 2/4, and the two outstanding regions. Keep the affected delivery open until all required results are in. Use existing statuses and distinguish “awaiting instruction” from “awaiting user result” in the next action.
+Record version, scenario, outcome and evidence or named response in TASK or AC. Distinguish waiting for instructions from awaiting results. Permission alone cannot establish success. For four passing server checks and two confirmed client outcomes, report server 4/4, client 2/4 and keep the remaining two open.
 
 ## Confirmation and review
 
@@ -87,7 +109,7 @@ Accept evidence for the covered scope and version. When requirements, design, in
 
 Record independently tracked defects under [defect tracking](bug-management.md), link the repair task, and return to the affected stage. Apply separate criteria for self-checks, defect acceptance, and release. Keep project gates and defect closure separate from individual task completion. Registration and analysis stay within the original scope.
 
-For a gap such as deduplication across instances, first determine whether the business boundary is agreed. Return to requirements for an unresolved business rule, or to design for a missing implementation strategy. Record technical guesses as proposals.
+Return unresolved business rules to requirements and implementation strategy gaps to design. Keep technical guesses provisional.
 
 Mark only the scope that is actually blocked. Record the missing condition, who can resolve it, and the next action. Use WAITING_APPROVAL for a required decision and RECOVERING while reconciliation is still possible. Set PAUSED from a user decision or verified project facts.
 

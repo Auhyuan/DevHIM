@@ -4,7 +4,7 @@ Use the project's authoritative SQL, migration tool, or ORM layout first. Link i
 
 ## Incremental changes to an existing database
 
-Store schema changes in `DDL/` and row changes in `DML/`. Name each hand-maintained script `YYYYMMDD_operation_table.sql` using the change date and the actual table name, including case and underscores. Use the same verbs in both directories:
+Store schema changes in `DDL/` and row changes in `DML/`. Name each hand-maintained script `YYYYMMDD_operation_table.sql` using the change date and the actual table name, including case and underscores. Use only these verbs for new scripts. Keep feature names and column details inside the SQL.
 
 | Operation | DDL example | DML example |
 | --- | --- | --- |
@@ -22,5 +22,7 @@ When fresh installation is in scope, reuse the project's supported bootstrap pat
 2. `INIT/init-DML.sql` supplies only the seed data required for startup and baseline use. If no rows are required, a SQL comment stating that is sufficient.
 
 Keep the baseline current in the same change that alters the required schema or seed data. Existing installations use the appropriate incremental changes. A fresh installation applies the baseline once in the order above and skips migrations already represented in it. For a migration-managed project, follow its supported bootstrap and version-tracking procedure.
+
+Maintain one current entry point per operation in existing database and deployment instructions. Distinguish empty bootstrap, data-preserving upgrade and destructive rebuild. Label historical alternatives. Never direct a fresh install or upgrade to a reset script. Require explicit destructive authorization and a recovery plan before reset.
 
 Record the SQL dialect, target environment, prerequisites, dependencies, and recovery steps in the existing task or design as applicable. SQL execution requires separate authorization. To verify a fresh install, agree on an empty supported database and a minimal service operation. Apply the bootstrap, start the target service, and confirm it connects and completes that operation. Record the result in the existing task, or mark verification pending until performed.

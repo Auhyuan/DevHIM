@@ -4,7 +4,7 @@
 
 ```text
 project/
-├── AGENTS.md                         Existing entry instructions
+├── AGENTS.md                         Project entry instructions
 ├── PROJECT-STATE.md                  Current delivery snapshot
 ├── PROJECT-MANIFEST.md               Optional; existing sources can serve this purpose
 ├── psop/
@@ -20,20 +20,21 @@ project/
 └── tmp/                              Disposable checks and output
 ```
 
-Create records when the stage needs them. First requirements confirmation usually needs only state and requirements records. Add TECH and TASK during design and planning. Create OPS, DATA, dedicated indexes, and the page on demand. Let the technology stack determine source and test layout.
-
-Reuse existing PRD, AC, TECH, TASK, and operations records in their current names, paths, and formats. Identify the current authoritative location in the state file. Use the default layout for a new project unless the user specifies another one.
+Create only useful records for the current stage. Follow [kickoff](project-kickoff.md) for NEW. Retain established names, formats and paths for existing projects. Link authoritative sources from the state. Follow the project's stack for source and test layout. Within authorized setup, add or merge a short root `AGENTS.md` entry for P-SOP, state-first reading, scoped sources and permissions. Preserve local instructions and skip equivalent guidance. Change `AGENTS.md` only during setup, for lasting convention changes or on explicit request. Point to project state for changing context. Never hard-code personal experience, current tasks, temporary grants or blockers into team rules.
 
 ## Where information belongs
 
-| Record | Contents |
+| Authority | Maintained facts |
 |---|---|
-| PROJECT-SPEC | Purpose, in-scope and excluded work, business rules, stable REQ and AC IDs, observable acceptance criteria, review, and confirmation |
+| PROJECT-SPEC / PRD and AC | Confirmed purpose, in-scope and excluded work, business rules, stable REQ and AC IDs, observable acceptance criteria, review, and confirmation |
 | TECH-SPEC | Goal and AC mapping, implementation boundaries, interface, data and state changes, timeouts, retries, idempotency, exceptions, dependencies, risks, checks, design review, and confirmation |
 | TASKS | Index, current tasks, self-checks, code review, integration results, AC acceptance, completion facts, and evidence locations |
 | OPERATIONS | Version, environment, actual releases, deployment prerequisites and permissions, operation and recovery, smoke checks, monitoring, and troubleshooting |
 | ISSUES | Source, impact, disposition, and related REQ, BUG, TASK, or RELEASE links |
 | BUGS and optional INDEX | BUGS holds defects and closure evidence. INDEX holds navigation and status summaries. A small index can live at the top of BUGS. |
+| Implementation and evidence | Code establishes what exists. Versioned checks establish observed results. Neither changes the agreed scope. |
+| PROJECT-STATE | Current delivery, stage, focus, user preference, permission boundaries, gaps and next action. Link to supporting records. |
+| PROJECT-DASHBOARD | Derived display only. Refresh under a valid grant. Never use it as approval or proof. |
 
 Keep a short scope, material revision, latest change and reason, and related links in each active volume. Record confirmations and reviews in place. Keep decisions, essential evidence, boundaries, and next actions. Remove placeholders, drafting prompts, verbose transcripts, routine tool output, and redundant process notes. Retain operating or reproduction steps necessary to use the record.
 
@@ -52,9 +53,11 @@ duplicate callbacks, and retry exhaustion.
 Done: applicable checks and code review pass, with evidence for the current version.
 ```
 
-Update an open task for changes to the same goal and keep its ID. Use a new ID for a new independent goal or delivery after completion. Link a new regression repair to the prior task and retain prior results. Record the disposition of canceled, merged, or superseded work without counting it as complete.
+Before assigning IDs, match incoming work by goal against the current queue and transferred entries. Reuse the open ID, including across agents. For an independent goal or any follow-up delivery after completion, including an enhancement or regression repair, allocate a new task ID. Continue the existing sequence and padding across volumes. Link the prior task and retain its completion evidence. A follow-up on the same feature never overwrites a completed delivery. Map external labels to canonical IDs in TASK. Never restart numbering in a handoff. Resolve ambiguous matches before merging. Exclude canceled, merged and superseded tasks from completion counts.
 
 Follow [defect tracking](bug-management.md) for issues and closure. TASK holds actual repairs and evidence linked by stable BUG IDs. One task may cover related defects.
+
+Keep one current status per task. Replace obsolete waiting messages and next steps as results arrive. Keep concise dated facts for checks, decisions and sign-off. After integration passes, replace “integration pending” with its result and the remaining human action. At closure retain outcome, version, evidence and necessary rationale. Do not append successive full status reports. Preserve immutable history and required audit logs.
 
 ### Traceable evidence
 
@@ -84,13 +87,13 @@ Operational feedback can start in ISSUES or an existing tracker. After triage ke
 
 ## Living documents and volume rollover
 
-Overwrite the current state and dashboard snapshots. Update an existing goal in the active requirements, design, task, operations, or issue volume. Append independent goals in the same volume. Use readable fields and tables as needed.
+Replace the current snapshot on update. Keep one effective entry per goal and append independent goals. Keep read-only discussion in chat. For authorized proposals record reason, impact and open decision in place. Preserve the effective baseline until confirmed.
 
-For a proposed requirement or design change, note the proposal, reason, impact, and open decision beside the current entry. Keep the effective requirement until the change is confirmed. Keep read-only discussion in the conversation. For example, a proposal to raise the retry limit from one to three can identify AC-012, design section 2, and TASK-008. If a valid confirmation or grant already applies, update in place.
+On confirmation follow only affected IDs from REQ/AC through TECH, TASK, applicable BUG entries, then state. Update the source first. Reconcile impacted versions, implementation gaps and checks before summarizing. Keep unaffected evidence. Mark obsolete checks for recheck without running them automatically. Resolve conflicts by authority for that fact and applicable version. If unresolved, name both sources, the impact and who decides. Keep affected gates pending. Report needed edits outside the write grant in chat. Never propagate a guessed resolution. Preserve IDs on rename. Record dispositions for removed, merged or superseded items. Never reassign retired REQ, AC or TASK IDs to another item. Update the existing task index before citing a new task in state. Keep implementation, verification and release separate.
 
-After confirmation, merge the decision into the current entry and retain only useful rationale and links. Remove superseded or declined drafts. Track implementation, verification, and release separately. Follow existing ID rules for new goals. Keep IDs on renames, preserve the disposition of removed or superseded items, and avoid reusing IDs. Record only material changes without mandatory change IDs or separate proposals.
+Merge approved changes into the active entry. Remove rejected and superseded draft text from live records within the write grant. Retain only necessary rationale, disposition and evidence links. Respect required audit history and sealed volumes. Ordinary changes need no separate proposal file or change ID.
 
-Consider cleanup around **8,000 body characters or 300 non-empty lines**, and assess rollover around **12,000 characters or 500 non-empty lines**. Adjust for project and information density. Remove duplication first and split at complete entry boundaries. Keep time and stage changes independent of rollover.
+At **8,000 body characters or 300 non-empty lines**, trim duplication during authorized maintenance. Around **12,000 characters or 500 non-empty lines**, assess rollover before appending. Adjust for information density. When needed and authorized, split at complete entries. Otherwise identify the proposed boundary. State and dashboard stay single snapshots.
 
 1. Start the next numbered volume. Carry over open entries, stable IDs, and enough current context to continue.
 2. Keep completed details and historical evidence in the old volume. Summarize or link them in the new one. Include current design decisions in enough detail to avoid rereading all prior volumes.

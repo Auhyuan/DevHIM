@@ -5,7 +5,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="phase_req" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1;strokeColor=#B3B3B3;fillColor=#F5F5F5;opacity=35;fontSize=16;fontStyle=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;" value="阶段 1：REQUIREMENTS 需求定义与确认" vertex="1">
-          <mxGeometry height="665" width="1180" x="250" y="690" as="geometry" />
+          <mxGeometry height="880" width="1180" x="250" y="475" as="geometry" />
         </mxCell>
         <mxCell id="phase_design" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1;strokeColor=#B3B3B3;fillColor=#F5F5F5;opacity=35;fontSize=16;fontStyle=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;" value="阶段 2：DESIGN 技术设计" vertex="1">
           <mxGeometry height="430" width="1180" x="250" y="1355" as="geometry" />
@@ -16,43 +16,55 @@
         <mxCell id="phase_release" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1;strokeColor=#B3B3B3;fillColor=#F5F5F5;opacity=35;fontSize=16;fontStyle=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=10;" value="阶段 4：ACCEPTANCE → 按需 RELEASE / OPERATIONS" vertex="1">
           <mxGeometry height="650" width="1180" x="250" y="2555" as="geometry" />
         </mxCell>
-        <mxCell id="idea" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;strokeColor=#82B366;fillColor=#D5E8D4;fontSize=14;fontStyle=1;" value="想法" vertex="1">
-          <mxGeometry height="50" width="90" x="810" y="725" as="geometry" />
+        <mxCell id="idea" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#82B366;fillColor=#D5E8D4;fontSize=14;fontStyle=1;" value="NEW · 想法 / PRD / 脚手架" vertex="1">
+          <mxGeometry height="50" width="240" x="735" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="experience" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#6C8EBF;fillColor=#DAE8FC;fontSize=14;" value="首次询问经验，已有选择则复用&lt;br&gt;读取现有需求，识别缺口" vertex="1">
+          <mxGeometry height="62" width="240" x="735" y="595" as="geometry" />
         </mxCell>
         <mxCell id="new_req" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;strokeColor=#82B366;fillColor=#D5E8D4;fontSize=14;fontStyle=1;" value="新需求" vertex="1">
-          <mxGeometry height="50" width="90" x="500" y="822.5" as="geometry" />
+          <mxGeometry height="50" width="90" x="500" y="722.5" as="geometry" />
         </mxCell>
-        <mxCell id="scope_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="本图覆盖 NEW 起项与本期新需求；ADOPT / CONTINUE / RESUME 按 P-SOP 的接入与恢复规则定位实际阶段。" vertex="1">
-          <mxGeometry height="105" width="320" x="300" y="975" as="geometry" />
+        <mxCell id="scope_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="只有想法、PRD 或脚手架时从 NEW 起项。已有业务实现首次接入走 ADOPT。已有基线按 CONTINUE 或 RESUME 接续，保留原任务和门禁。" vertex="1">
+          <mxGeometry height="105" width="320" x="300" y="875" as="geometry" />
         </mxCell>
         <mxCell id="brain_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="方向或关键取舍未定时，说明原因并征询是否使用独立 Brainstorming Skill。用户明确要求且 Skill 可用时直接进入。探索结论回到需求确认。" vertex="1">
-          <mxGeometry height="125" width="315" x="1060" y="720" as="geometry" />
+          <mxGeometry height="125" width="315" x="1060" y="620" as="geometry" />
         </mxCell>
         <mxCell id="brain" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#6C8EBF;fillColor=#DAE8FC;fontSize=14;" value="独立 Brainstorming&lt;br&gt;Skill" vertex="1">
-          <mxGeometry height="48" width="160" x="950" y="905" as="geometry" />
+          <mxGeometry height="48" width="160" x="950" y="805" as="geometry" />
         </mxCell>
         <mxCell id="req_idea" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#6C8EBF;fillColor=#DAE8FC;fontSize=14;" value="需求整理与澄清" vertex="1">
-          <mxGeometry height="48" width="160" x="775" y="985" as="geometry" />
+          <mxGeometry height="48" width="160" x="775" y="885" as="geometry" />
         </mxCell>
         <mxCell id="brain_choice" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#D79B00;fillColor=#FFE6CC;fontSize=14;fontStyle=1;" value="是否进入&lt;br&gt;Brainstorming?" vertex="1">
-          <mxGeometry height="85" width="150" x="780" y="805" as="geometry" />
+          <mxGeometry height="85" width="150" x="780" y="705" as="geometry" />
         </mxCell>
-        <mxCell id="prd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="梳理目标与范围&lt;br&gt;（会话或现有资料）" vertex="1">
-          <mxGeometry height="48" width="160" x="775" y="1095" as="geometry" />
+        <mxCell id="prd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="最小闭环与交付终点&lt;br&gt;范围、例外与依赖" vertex="1">
+          <mxGeometry height="48" width="160" x="775" y="995" as="geometry" />
         </mxCell>
-        <mxCell id="ac" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="定义可观察 AC&lt;br&gt;（会话或现有资料）" vertex="1">
-          <mxGeometry height="58" width="190" x="760" y="1175" as="geometry" />
+        <mxCell id="ac" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="从需求推导可观察 AC&lt;br&gt;额外行为单列为建议" vertex="1">
+          <mxGeometry height="58" width="190" x="760" y="1075" as="geometry" />
         </mxCell>
         <mxCell id="req_review" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#B85450;fillColor=#F8CECC;fontSize=13;fontStyle=1;" value="获准需求 Review&lt;br&gt;及用户确认？" vertex="1">
-          <mxGeometry height="90" width="140" x="785" y="1260" as="geometry" />
+          <mxGeometry height="90" width="140" x="785" y="1160" as="geometry" />
         </mxCell>
-        <mxCell id="req_rev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#B85450;fillColor=#F8CECC;fontSize=13;" value="需求 / AC 原处修订" vertex="1">
-          <mxGeometry height="48" width="170" x="490" y="1275" as="geometry" />
+        <mxCell id="req_rev" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#B85450;fillColor=#F8CECC;fontSize=13;" value="澄清需求 / AC&lt;br&gt;仅获准后写回" vertex="1">
+          <mxGeometry height="48" width="170" x="490" y="1175" as="geometry" />
         </mxCell>
-        <mxCell id="req_artifacts_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="需求确认前先讨论或复用现有资料；确认后按授权建立 / 更新状态与需求文档。AC 写入同一需求资料，不为每轮讨论另建文件。" vertex="1">
-          <mxGeometry height="135" width="300" x="1060" y="1080" as="geometry" />
+        <mxCell id="req_artifacts_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="先回应只读部分，说明缺口和下一步。咨询、示例及 Agent 建议不能自动成为正式需求。原型与开发须通过前置门禁。获准后整理 PRD 与 AC，保留已有权威路径。" vertex="1">
+          <mxGeometry height="135" width="300" x="1060" y="980" as="geometry" />
         </mxCell>
-        <mxCell id="tech_spec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="构建 TECH-SPEC" vertex="1">
+        <mxCell id="baseline" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="按授权写回已确认需求与 AC&lt;br&gt;起项合并 AGENTS，更新状态" vertex="1">
+          <mxGeometry height="60" width="260" x="725" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="setup_deferred" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#6C8EBF;fillColor=#DAE8FC;fontSize=13;" value="暂缓初始化 · 只读讨论需求&lt;br&gt;不写文件，不重复询问" vertex="1">
+          <mxGeometry height="56" width="225" x="1120" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="setup_wait" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#D79B00;fillColor=#FFE6CC;fontSize=14;" value="WAITING_APPROVAL&lt;br&gt;说明整理范围，等待决定" vertex="1">
+          <mxGeometry height="60" width="225" x="1120" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="tech_spec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="TECH-SPEC&lt;br&gt;技术方案与工程约定" vertex="1">
           <mxGeometry height="48" width="160" x="775" y="1385" as="geometry" />
         </mxCell>
         <mxCell id="detail_gate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#9673A6;fillColor=#E1D5E7;fontSize=14;" value="详细设计补充&lt;br&gt;（按需，复用已有资料）" vertex="1">
@@ -109,7 +121,7 @@
         <mxCell id="uat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#D6B656;fillColor=#FFF2CC;fontSize=14;" value="按需交接人工操作或签收&lt;br&gt;等待实际结果" vertex="1">
           <mxGeometry height="48" width="160" x="775" y="2480" as="geometry" />
         </mxCell>
-        <mxCell id="verification_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="Review 通过后先按 AC 汇报已有证据、Agent 可验项和人工项，等待用户选择。授权后只推进选定范围。人工项按版本与场景记录实际反馈；部分通过仅覆盖对应范围。" vertex="1">
+        <mxCell id="verification_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="Review 通过后先按 AC 汇报已有证据、Agent 可验项和人工项，等待用户选择。同次评审已选定路径则按有效授权接续，不重复交接。人工项仅按实际反馈范围计入。" vertex="1">
           <mxGeometry height="120" width="320" x="1060" y="2405" as="geometry" />
         </mxCell>
         <mxCell id="accept" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;strokeColor=#B85450;fillColor=#F8CECC;fontSize=14;fontStyle=1;" value="验收通过？" vertex="1">
@@ -148,10 +160,22 @@
         <mxCell id="done" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=2;strokeColor=#82B366;fillColor=#D5E8D4;fontSize=14;fontStyle=1;" value="本次交付 Done" vertex="1">
           <mxGeometry height="50" width="140" x="785" y="3120" as="geometry" />
         </mxCell>
-        <mxCell id="task_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="&lt;b&gt;每个 Task 建议包含&lt;/b&gt;&lt;br&gt;Objective / Input / Dependencies / Constraints / Related AC / Validation / DoD" vertex="1">
+        <mxCell id="next_focus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#D79B00;fillColor=#FFE6CC;fontSize=14;" value="后续需求 · 确定本期焦点&lt;br&gt;保留已交付证据" vertex="1">
+          <mxGeometry height="60" width="215" x="410" y="3115" as="geometry" />
+        </mxCell>
+        <mxCell id="backlog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;strokeColor=#6C8EBF;fillColor=#DAE8FC;fontSize=13;" value="仅备忘 · 保持本期完成&lt;br&gt;登记不刷新推进时间" vertex="1">
+          <mxGeometry height="60" width="215" x="410" y="3280" as="geometry" />
+        </mxCell>
+        <mxCell id="iteration_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="转入下一期：更新原快照结论、阶段、任务、证据和下一步，固定八节。新需求须确认，单纯登记不得刷新有效推进时间。" vertex="1">
+          <mxGeometry height="90" width="300" x="740" y="3260" as="geometry" />
+        </mxCell>
+        <mxCell id="task_note" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;strokeColor=#666666;fillColor=#FFF2CC;fontSize=12;" value="同目标未完成则沿用 ID。新交付延续编号并关联原任务。覆盖过期状态，保留证据。记录目标、输入、依赖、约束、关联 AC、验证及完成条件。" vertex="1">
           <mxGeometry height="100" width="300" x="1050" y="1905" as="geometry" />
         </mxCell>
-        <mxCell id="e1" edge="1" parent="1" source="idea" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="brain_choice" value="">
+        <mxCell id="first_contact" edge="1" parent="1" source="idea" target="experience" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="experience" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="brain_choice" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e2" edge="1" parent="1" source="brain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="req_idea" value="">
@@ -175,22 +199,40 @@
         <mxCell id="e8" edge="1" parent="1" source="ac" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="req_review" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e9" edge="1" parent="1" source="req_review" target="tech_spec" value="需求已确认" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;">
+        <mxCell id="setup_declined" edge="1" parent="1" source="setup_wait" target="setup_deferred" value="拒绝或暂缓" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.2;exitY=0;entryX=0.2;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="setup_reopened" edge="1" parent="1" source="setup_deferred" target="setup_wait" value="用户重新提出" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.8;exitY=1;entryX=0.8;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="setup_scope_changed" edge="1" parent="1" source="setup_deferred" target="req_review" value="范围或 AC 变化，重新确认" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.8;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="setup_request" edge="1" parent="1" source="baseline" target="setup_wait" value="缺少授权" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=0;entryY=0.25;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="setup_granted" edge="1" parent="1" source="setup_wait" target="baseline" value="用户授权后" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.75;entryX=1;entryY=0.75;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="baseline_ready" edge="1" parent="1" source="baseline" target="tech_spec" value="基线就绪" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="req_review" target="baseline" value="需求已确认" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e10" edge="1" parent="1" source="req_review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="req_rev" value="未通过 / 待确认">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="720" y="1305" />
-              <mxPoint x="670" y="1305" />
+              <mxPoint x="720" y="1205" />
+              <mxPoint x="670" y="1205" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="e11" edge="1" parent="1" source="req_rev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="req_review" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="660" y="1299" />
-              <mxPoint x="740" y="1299" />
+              <mxPoint x="660" y="1199" />
+              <mxPoint x="740" y="1199" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -261,7 +303,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e21" edge="1" parent="1" source="design_review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="dev_plan" value="Y">
+        <mxCell id="e21" edge="1" parent="1" source="design_review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="dev_plan" value="通过并确认">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e22" edge="1" parent="1" source="design_review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="design_rev" value="N">
@@ -285,7 +327,7 @@
         <mxCell id="e24" edge="1" parent="1" source="dev_plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="task_break" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e25" edge="1" parent="1" source="task_break" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="implement" value="实施授权有效">
+        <mxCell id="e25" edge="1" parent="1" source="task_break" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="implement" value="范围确认且获准开发">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e26" edge="1" parent="1" source="implement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="verification_gate" value="">
@@ -371,8 +413,8 @@
             <Array as="points">
               <mxPoint x="855" y="1775" />
               <mxPoint x="280" y="1775" />
-              <mxPoint x="280" y="1299" />
-              <mxPoint x="490" y="1299" />
+              <mxPoint x="280" y="1199" />
+              <mxPoint x="490" y="1199" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -435,8 +477,8 @@
             <Array as="points">
               <mxPoint x="855" y="2550" />
               <mxPoint x="260" y="2550" />
-              <mxPoint x="260" y="1299" />
-              <mxPoint x="490" y="1299" />
+              <mxPoint x="260" y="1199" />
+              <mxPoint x="490" y="1199" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -514,12 +556,24 @@
         <mxCell id="e59" edge="1" parent="1" source="monitor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="ops_feedback" value="出现运行反馈">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="after_done" edge="1" parent="1" source="done" target="next_focus" value="有新想法" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="park_idea" edge="1" parent="1" source="next_focus" target="backlog" value="只记下" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.2;exitY=1;entryX=0.2;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="activate_idea" edge="1" parent="1" source="backlog" target="next_focus" value="用户启动" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.8;exitY=0;entryX=0.8;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="begin_iteration" edge="1" parent="1" source="next_focus" target="new_req" value="转入下一期需求讨论" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="125" y="3145" /><mxPoint x="125" y="747.5" /></Array></mxGeometry>
+        </mxCell>
         <mxCell id="e60" edge="1" parent="1" source="ops_feedback" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=block;endFill=1;" target="new_req" value="确认新需求 → REQ">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="225" y="2829" />
-              <mxPoint x="225" y="750" />
-              <mxPoint x="540" y="750" />
+              <mxPoint x="225" y="650" />
+              <mxPoint x="540" y="650" />
             </Array>
           </mxGeometry>
         </mxCell>

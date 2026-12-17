@@ -2,11 +2,7 @@
 
 Read existing records, code, and evidence to understand the scope. Record missing or outdated evidence. Get authorization under the [verification gate](workflow.md#verification-gate) before running independent reviews, tests, or builds.
 
-## NEW — New project
-
-Clarify the goal, scope, AC, and delivery endpoint. Once requirements are confirmed, establish the state and requirements records within the write grant. Add a short `AGENTS.md` entry only when no entry instructions exist. Write useful content first. Create design and task records at those stages and defer empty directories.
-
-Keep entry instructions short: read the state first, read only the current scope, respect authorization, and invoke P-SOP. Keep the full procedure in the Skill.
+For an idea, loose PRD or scaffold without business implementation, use [new project kickoff](project-kickoff.md).
 
 ## ADOPT — Existing project
 
@@ -14,7 +10,7 @@ Keep entry instructions short: read the state first, read only the current scope
 2. Distinguish confirmed requirements, existing design, present implementation, and valid verification. Mark gaps as unverified. Treat directory presence and undocumented approvals as insufficient evidence.
 3. Set the adoption boundary at the current task, module, delivery, or full project as requested. Keep unrelated cleanup outside adoption.
 4. Capture enough baseline to continue: goal and AC, effective design, current implementation and evidence gaps, source paths, ownership of uncommitted changes, and valid authorization. Use the earliest Git commit as the project start, with attribution. For missing or incomplete Git history, follow the [time rules](time-and-gap.md). Record the SOP adoption date separately.
-5. With valid write authorization, create `PROJECT-STATE.md` with project origin ADOPTED and entry mode ADOPT. Point to existing records in their current formats. Fill only gaps required for the current task, preferably in place.
+5. Within the write grant, [merge entry guidance](artifacts.md#minimal-layout) and update or create `PROJECT-STATE.md` with project origin ADOPTED and entry mode ADOPT. Reuse the experience choice from [project entry](../SKILL.md#enter-the-project). Point to existing records in their current formats. Fill only gaps required for the current task, preferably in place.
 6. Resume at the stage justified by the evidence. Reuse sufficient design and verification. Resolve only missing AC, decisions, permissions, or evidence that affect this delivery.
 
 Treat a read-only inventory as read-only. Reuse a clear grant for both adoption and implementation within that scope. Follow the active delivery gates when editing code.
@@ -25,7 +21,7 @@ Treat a read-only inventory as read-only. Reuse a clear grant for both adoption 
 
 Use the named goal or task. Continue directly when the scope is clear and authorized. If several open items make it ambiguous, ask only which item is in scope. Reuse existing goals, REQ, and TASK. Backlog entries outside that scope remain separate. Keep new issues in the appropriate workflow.
 
-Read the relevant task, requirements, and design. Check that the worktree, evidence, and prerequisites still support the next action. Switch to RESUME or return to the affected stage if interfaces, scope, or ownership have changed.
+Read the relevant task, requirements, and design. When an old DONE heading conflicts with a later task, use the [source responsibilities](artifacts.md#where-information-belongs) and [iteration rules](workflow.md#next-delivery) to separate the closed delivery from the current focus. A backlog item alone cannot establish a new delivery. Check that the worktree, evidence, and prerequisites still support the next action. Switch to RESUME or return to the affected stage if interfaces, scope, or ownership have changed.
 
 ## RESUME — After a gap or context change
 
@@ -33,7 +29,7 @@ Preserve origin, stable task IDs, revision counts, and valid records. Compute th
 
 Check requirements and design revisions, task progress against implementation, relevant interfaces and dependencies, uncommitted change ownership, the original grant, and whether prior evidence covers the current code. Continue safe read-only checks. Ask only about an ownership or business question that blocks the next action.
 
-Record recovery findings in the current work, boundaries, and risks of the state file and in affected source records. Keep a separate Recovery Summary out of the default workflow. Use ACTIVE once the baseline and authorization are valid, WAITING_APPROVAL when a design or scope decision is needed, and BLOCKED when an external dependency actually prevents work.
+During authorized recovery, integrate findings into the existing eight sections and affected source records. With read-only access, report gaps in chat. Keep the previous user's preference separate from temporary collaborator requests. Check live grants against the actual request before continuing. Keep a separate Recovery Summary out of the default workflow. Use ACTIVE once the baseline and authorization are valid, WAITING_APPROVAL when a design or scope decision is needed, and BLOCKED when an external dependency actually prevents work.
 
 When recovery completes in one pass, record the final state and why recovery was needed. If waiting, handing off, or continuing later, save one current RECOVERING snapshot.
 
@@ -49,4 +45,4 @@ For repeated rework on the same goal, look for a recurring cause. Use about thre
 
 ## Handoff or discontinuation
 
-Give the current state, open tasks, evidence, and authorization boundaries. Preserve project records in readable formats. Remove or adjust entry-point hints only as requested. Keep code, project documents, and team constraints intact unless the user separately requests a change.
+Hand off the current stage, original task IDs and source links, evidence, remaining grants and next owner. Reconcile incoming lists against the active task index before allocating IDs. Preserve project records in readable formats. Remove or adjust entry-point hints only as requested. Keep code, project documents, and team constraints intact unless the user separately requests a change.

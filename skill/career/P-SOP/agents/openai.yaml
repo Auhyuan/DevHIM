@@ -1,4 +1,4 @@
 interface:
   display_name: "P-SOP 项目开发规范"
-  short_description: "规范项目开发、已有项目接入与恢复，维护精简且人类可读的项目资料"
-  default_prompt: "使用 $p-sop 核对当前项目，按已有确认与授权建立或接续开发流程，并维护精简的项目状态与资料。"
+  short_description: "从想法、PRD 或已有工程开始，按开发经验逐步引导项目交付与接续"
+  default_prompt: "使用 $p-sop 识别当前项目阶段，说明已确认的内容、关键缺口和下一步，按授权建立或接续项目。"

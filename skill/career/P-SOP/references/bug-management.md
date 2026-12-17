@@ -20,7 +20,7 @@ Reuse the project's tracker, issue entry, or external system, including its name
 | INDEX | Lightweight navigation with ID and link, status, priority, module, and problem title |
 | TASK | Repair scope, constraints, verification grant, actual results, and evidence linked by BUG ID |
 
-Embed a small index at the top of BUGS. Split into `INDEX.md` when navigation warrants it or the project already uses two files. Maintain one detail source per issue. After triage, keep a link in ISSUES. Synchronize index status and priority from the detail entry, mark inconsistencies, and use titles that describe the problem. Open relevant entries after scanning the index.
+Keep one current index in BUGS or an existing `INDEX.md`. Split only for navigation. On registration or change, update the detail first, then its single index row and any in-scope totals. Reconcile by unique ID across volumes. Flag missing rows or conflicting status and withhold uncertain totals. Link ISSUES after triage.
 
 ## IDs and minimum details
 

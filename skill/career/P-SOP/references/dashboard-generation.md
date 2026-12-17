@@ -38,9 +38,7 @@ Show counts or percentages only for a defined scope with unique tasks and known 
 
 ### Timeline
 
-Follow the [time rules](time-and-gap.md) for the as-of time and zone, five fields, and four separate level explanations. Keep page generation and state check times separate. Use the project's thresholds or the defaults. Mark missing or unclear timing evidence in the relevant field. Add at most one short evidence note when needed. Put scheduling, pauses, and authorization in the work or risk section.
-
-Recompute the gap from source progress and the actual calculation time. Retain the source timestamp. Use the recorded start or, for an adopted project, the earliest available local Git commit with attribution. Put progress detail in the fifth field. Leave recovery timestamps, interruption histories, and calculation notes outside the page. Keep routine refresh separate from issuing another warning.
+Use [time rules](time-and-gap.md) for one as-of time, zone, five fields and four separate level explanations. Preserve source progress and distinguish state check from page generation. Refresh every repeated value together, including collapsed labels, overview and footer. Reuse one calculated gap and one reconciled count per scope. Mark contradictions pending. Omit recovery history and calculation notes. Put scheduling and authorization in work or risk sections.
 
 ### Reading order and diagrams
 

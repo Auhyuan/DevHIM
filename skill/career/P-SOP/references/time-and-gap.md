@@ -31,11 +31,22 @@ Elapsed project time = actual calculation time − project start
 Time since progress = actual calculation time − last effective progress in PROJECT-STATE.md
 ```
 
-Recompute elapsed time and gap when updating the state or generating a dashboard. Preserve the progress timestamp during inspection or display refresh. After effective progress, update its time and summary together and recompute the gap. A near-zero gap is valid at that point. A dashboard-only request leaves the source timestamp intact. When the state file is absent, use the corresponding record from existing sources.
+After recording real progress and its summary, capture the actual as-of time once. Recompute duration and gap on each state or dashboard update. If progress is later than as-of, mark the gap pending reconciliation without a level. Never clamp to zero. Preserve source progress on inspection or dashboard refresh. Without state, use reliable existing records.
 
 For example, progress at `2026-10-01 12:50:59` as of `2026-10-10 14:50:59` gives **9 天 2 小时 · WARNING**.
 
-Effective progress includes requirements confirmation, a material design or scope decision, actual implementation or repair, an authorized check with a real result including failure, and a completed recovery assessment that establishes the current state and next step. Use the actual work time for backfilled records. Opening, reading, asking for status, formatting, refreshing a dashboard, correcting a timestamp, and repeated actions without results leave the timestamp intact. A recovery assessment must establish scope, implementation, and task state.
+### Which events advance the clock?
+
+| Event | Last effective progress and summary |
+|---|---|
+| Confirmed requirement, scope, key design or task commitment | Update both at the actual decision time. |
+| Implementation, substantive repair, acceptance, release or deployment | Update both for the actual outcome. |
+| Authorized check with a real result, including failure | Update both once. A rerun without new evidence leaves both unchanged. |
+| Completed recovery assessment establishing scope, implementation, task state and next action | Update both. Reading alone never qualifies. |
+| Registering an idea, assigning an ID, opening discussion, proposing AC or changing displayed focus | Preserve both, even across iterations. |
+| Questions, status lookup, formatting, timestamp correction, dashboard refresh or attempts without evidence | Preserve both. Apply supported corrections to underlying facts. |
+
+Backfill with the event time. Keep the latest reliable progress even if older evidence is entered today. After v1 sign-off on Monday, registering an unconfirmed v2 idea on Friday still shows Monday's sign-off and a four-day gap. Never round a nonzero gap to zero. Use a smaller unit or a less-than bound.
 
 When progress is unrecorded, mark the gap as indeterminate. Use project initiation as first progress only if substantive work actually occurred. Report incomplete history as an evidence gap. Mark inconsistent, future, or zone-ambiguous times pending reconciliation. Project elapsed time is calendar span including interruptions. Development or blocked hours are outside the default metrics.
 
@@ -52,6 +63,6 @@ Use these configurable thresholds. Keep custom boundaries explicit, continuous, 
 
 Use the duration and level in the gap field. When the level rises or a developer returns, keep any reminder brief and in conversation as needed. Avoid recurring warnings or storing reminder history.
 
-Keep planned pauses in elapsed time and document the plan under current work or risks. At actual project completion, freeze elapsed time at the completion timestamp and stop continuity reminders. Task or documentation DONE does not end the project. If work resumes later, retain the original start and reflect the actual resumption.
+Keep planned pauses in elapsed time and document the plan under current work or risks. At actual project completion, freeze elapsed time at the completion timestamp and stop continuity reminders. Task or documentation DONE does not end the project. A backlog note alone does not resume it. Explicitly starting the next requirements discussion resumes elapsed time and reminders even before a confirmed decision advances the progress timestamp. If work resumes later, retain the original start and reflect the actual resumption.
 
 Use levels only for reminder intensity and recovery guidance. Determine stage, pause, blockage, and acceptance from project facts. Keep tests, refactoring, and replanning under their own authorization gates.

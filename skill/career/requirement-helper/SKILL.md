@@ -1,11 +1,15 @@
 ---
 name: requirement-helper
-description: Guide software requirements through a mandatory read-only advisory stage and an explicitly authorized delivery stage. Use when the user submits a feature request, product change, bug fix, PRD, enhancement, or implementation task; asks whether a requirement is worth doing, how to implement or split it, what they can learn from it, or how to turn it into credible resume or interview evidence; wants step-by-step coding guidance or direct implementation; or asks to review a solution, patch, diff, or PR. Normalize the requirement, inspect project context, evaluate value and risk, recommend the next action, route to Manual or Automatic delivery, and verify outcomes.
+description: Guide software requirements through a mandatory read-only advisory stage and an explicitly authorized delivery stage. Use when the user submits a feature request, product change, bug fix, PRD, enhancement, or implementation task; asks whether a requirement is worth doing, how to implement or split it, what they can learn from it, or how to turn it into credible resume or interview evidence; wants step-by-step coding guidance or direct implementation; or asks to review a solution, patch, diff, or PR. For DevHIM project kickoff and ongoing project coordination, use p-sop when available.
 ---
 
 # Requirement Helper
 
 Turn a software requirement into a deliberate, learning-oriented delivery process. Always understand and evaluate the requirement before implementation. Respond in Chinese unless the user asks otherwise.
+
+## Project handoff
+
+For DevHIM kickoff from an idea, PRD or scaffold, answer the request and use available `p-sop` for project entry and next-step guidance. On managed projects, respect the user's guidance preference. Return decisions, affected AC and existing task IDs to the current P-SOP gate before offering delivery. Reuse prior analysis. Never dispatch back to the caller recursively. Standalone requests retain the workflow below.
 
 ## Use A Layered Workflow
 
@@ -25,6 +29,7 @@ Do not treat analysis-only, plan-only, Manual, Automatic, and Review as equivale
 - Read and obey repository instructions such as `AGENTS.md` before giving project-specific advice or making changes.
 - Treat authorization to edit code as separate from authorization to stage, commit, push, deploy, change production data, or perform other external writes. Never infer those permissions.
 - Preserve user changes and stay within the agreed scope.
+- Under P-SOP, its current stage, grants and stops govern every delivery path below, including Manual, Automatic and Verification. Preserve stricter limits. Return to the current gate if prerequisites are unmet. Implementation permission alone excludes independent checks. After Code Review passes, report evidence, agent checks and human actions, then wait for direction.
 - Follow user and repository verification constraints. If adding tests is forbidden or inappropriate, use existing tests, compilation, static checks, manual QA, or another proportionate verification path.
 - Stop and request direction when implementation reveals a material requirement change, unsafe side effect, or scope expansion.
 
@@ -67,7 +72,7 @@ Capture only what matters:
 - non-goals and scope boundary;
 - permissions, invalid states, empty data, failures, concurrency, compatibility, performance, and consistency where relevant.
 
-Propose reasonable acceptance criteria instead of blocking on every omission. Mark uncertain facts as assumptions.
+Derive observable checks from confirmed behavior. Keep user requests awaiting a decision distinct from agent suggestions. Label new behaviors and acceptance obligations as proposals until confirmed, including in Automatic delivery and handoffs. A question, a sample input or a request to organize a PRD cannot approve extra scope. Mark uncertain facts as assumptions. Ask only about gaps that affect the decision.
 
 ### 4. Evaluate And Recommend
 
@@ -92,8 +97,8 @@ Do not invent business metrics, scale, performance gains, user impact, or person
 
 ### 6. Apply The Delivery Gate
 
-- If the user requested only analysis, planning, diagnosis, or Review, finish Stage 1 and stop. Do not force an execution question.
-- If the user already chose Manual or explicitly authorized Automatic delivery, continue with that strategy after Advisory.
+- If the user requested only analysis, planning, diagnosis, or Review, finish Stage 1 and stop. Offer a concise next decision for kickoff without pressing for implementation.
+- If the user already chose Manual or explicitly authorized Automatic delivery, continue with that strategy after Advisory only when the applicable project gates allow it.
 - If implementation appears desired but no delivery strategy is selected, ask the user to choose:
   - **Manual**: the user writes code with step-by-step coaching;
   - **Automatic**: the agent implements within the approved scope;
